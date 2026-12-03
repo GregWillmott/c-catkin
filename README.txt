@@ -10,21 +10,27 @@ Copy the formulae on the main sheet of Catkin to calculate angles and energies o
 
 Structure:
 The calculations are split into a series of functions:
-	Initialise(): plug in ejectile/recoil mass, beam energy, and calculate parameters that are angle independent. Variable names are the same as Catkin spreadsheet.
-			All results are saved inside a custom struct object (GKinematics).
-	Generate_S3_vector(): Turn ring and sector channel numbers into a ROOT TVector3. In the sort code the successful target PID hit (inverse kinematics!) gets run through this.
+	Initialise(): plug in ejectile/recoil mass, beam energy, and calculate parameters that are angle 
+        	independent. Variable names are the same as Catkin spreadsheet. All results are saved inside a 
+        	custom struct object (GKinematics).
+	Generate_S3_vector(): Turn ring and sector channel numbers into a ROOT TVector3. In the sort code the 
+	        successful target PID hit (inverse kinematics!) gets run through this.
 	
-	Calculate_angle_dependent_params(): GKinematics struct object goes in, along with the target TVector3. The rest of the parameters are calculated, added to the GKinematics,
-						and then the same GKinematics is output by the function.
+	Calculate_angle_dependent_params(): GKinematics struct object goes in, along with the target TVector3. The 
+	        rest of the parameters are calculated, added to the GKinematics, and then the same GKinematics is 
+	        output by the function.
 						
-	Doppler_correct_Egamma(): Take Gamma-ray energy, the TVector3 of the Gamma hit, and the GKinematics and determine the Cos(theta) between the particle and Gamma vectors.
-					Then calculate Lorentz factor, which then is turned into beta, and Egamma is returned to its unshifted value. Again, outputs are stored
-					in the GKinematics object for your use later.
+	Doppler_correct_Egamma(): Take Gamma-ray energy, the TVector3 of the Gamma hit, and the GKinematics and 
+	        determine the Cos(theta) between the particle and Gamma vectors. Then calculate Lorentz factor, 
+	        which then is turned into beta, and Egamma is returned to its unshifted value. Again, outputs are 
+	        stored in the GKinematics object for your use later.
 					
-	print_all_debug(): Dumps everything to the terminal so you can compare to the original Catkin. All angles in this code are in rads - Catkin uses degrees mostly and converts
-				to rads when it has to. For this print out, the angles are converted back into degrees for legibility.
+	print_all_debug(): Dumps everything to the terminal so you can compare to the original Catkin. All angles 
+	        in this code are in rads - Catkin uses degrees mostly and converts to rads when it has to. For this 
+	        print out, the angles are converted back into degrees for legibility.
 				
-	newKinematics(): Follows ROOT macro convention. The 'main' function must share the same name as the file if you want to use the .x execute function in ROOT.
+	newKinematics(): Follows ROOT macro convention. The 'main' function must share the same name as the file if 
+	        you want to use the .x execute function in ROOT.
 
 Included code:
 
