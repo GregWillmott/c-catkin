@@ -40,3 +40,18 @@ Included code:
 		Their execution is near the end of the code, after DSSD hit reconstruction and PID. Look for lines 2415 and from 2637 onwards.
 		This is an incomplete copy of GEBSort and will not compile and run, but instead serves as an example.
 		To line up the predicted S3 hit vectors with reality, a shift of phi = phi + pi was needed.
+		
+A note on ROOT TVector3:
+	The Z axis is the symmetry axis, and phi rotations happen around the XY plane. Zero degrees is in the +x direction, and increasing phi sends it towards the +y direction.
+	It's the same as Geant4.
+								Z
+								^
+								|
+								|
+								|
+								|
+								|
+					X	<---------------0 Y
+					
+					
+	Where Y is coming out of the screen towards you.
